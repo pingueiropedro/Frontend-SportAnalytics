@@ -13,7 +13,6 @@ cliente = Groq(
 )
 
 
-# Identificar eventos principais
 def identificar_eventos(id_partida):
 
     dados = sb.events(match_id=id_partida)
@@ -28,7 +27,6 @@ def identificar_eventos(id_partida):
         minuto = linha.get("minute")
         periodo = linha.get("period")
 
-        # Gols durante a partida e prorrogação
         if (
             tipo == "Shot"
             and linha.get("shot_outcome") == "Goal"
@@ -100,7 +98,6 @@ def gerar_resumo(eventos, estilo="formal"):
         key=lambda evento: evento.get("minuto") or 0
     )
 
-    # Calcular placar da partida
     placar = {}
 
     for gol in gols:
@@ -114,7 +111,6 @@ def gerar_resumo(eventos, estilo="formal"):
         for equipe, quantidade in placar.items()
     )
 
-    # Calcular gols na disputa
     placar_penaltis = {}
 
     for penalti in penaltis:
@@ -127,8 +123,7 @@ def gerar_resumo(eventos, estilo="formal"):
                 placar_penaltis.get(equipe, 0) + 1
             )
 
-    # Escolher estilo da narração
-    estilos = {
+        estilos = {
         "formal": "Use linguagem formal, como uma reportagem esportiva.",
         "engracado": "Use linguagem descontraída e bem-humorada, sem inventar acontecimentos.", # OBS: Engracado ao invés de engraçado, para suportar teclados que nao possuem o 'ç'
         "tecnico": "Use linguagem técnica, destacando o desempenho e os acontecimentos da partida."
@@ -181,8 +176,6 @@ def gerar_resumo(eventos, estilo="formal"):
 
     return resposta.choices[0].message.content
 
-
-# Executar o programa
 if __name__ == "__main__":
 
     id_partida = 3869685
@@ -192,7 +185,7 @@ if __name__ == "__main__":
     print("\nEVENTOS IDENTIFICADOS:")
     print(eventos)
 
-    resumo = gerar_resumo(eventos, estilo="tecnico")
+    resumo = gerar_resumo(eventos, estilo="formal")
 
     print("\nRESUMO DA PARTIDA:")
     print(resumo)
