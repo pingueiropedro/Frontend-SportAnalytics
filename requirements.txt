@@ -1,0 +1,12 @@
+requests
+python-dotenv
+pandas
+fastapi
+uvicorn
+pydantic
+streamlit
+langchain
+langchain-groq
+groq
+matplotlib
+statsbombpy
